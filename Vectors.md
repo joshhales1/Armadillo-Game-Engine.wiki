@@ -34,10 +34,26 @@ Vectors are normalized using the following snippet.
 aVector.Normalize();
 ```
 
+## Operators
 Arithmetic operators can also be applied to Vectors.
 
-The `+` (addition) operator is equaivilent to adding each of the corresponding components together.
+`+` (addition) is equivalent to adding each of the corresponding components together.
 
 `-` (subtraction) does the same but takes away.
 
-`*` (multiplication)
+`*` (multiplication) must be between a float and a vector. Each part is multiplied by the single number.
+
+`/` (division) must be between a float and a vector. Each part is divided by the single number.
+
+## Static fields
+The Vector class contains four different static fields for Up, Down, Left and Right. These are shown below.
+```csharp
+public static readonly Vector Up = new Vector(0, 1);
+public static readonly Vector Right = new Vector(1, 0);
+public static readonly Vector Left = new Vector(-1, 0);
+public static readonly Vector Down = new Vector(0, -1);
+```
+
+## Other methods
+### `RotateToWorld(Vector a)`
+`RotateToWorld()` takes one vector as a parameter. The engine coordinate system uses top right as the origin, this function rotates vectors from an origin of bottom right (simpler to visualise and develop with) to top left, the actual system used by the engine.
