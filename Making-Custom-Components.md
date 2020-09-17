@@ -20,4 +20,6 @@ public class MyNewComponent : Component
     }
 }
 ```
+The `Start()` method is executed either when the game starts for any GameObjects added before the start or when they are added if the game has started. Use this for setting starting variables, getting references to other objects and similar tasks.
 
+The `Update()` method is called as often as possible. Use this for reading user input and controlling an object after the game has started.
