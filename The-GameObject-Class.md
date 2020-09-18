@@ -40,10 +40,22 @@ myObject.AddExistingComponent<Transform>(newTransform);
 public T GetComponent<T>(bool addIfNotPresent = true) where T : Component
 ```
 
-This method gets a reference to the first component of the specified type on the object.
+This method gets a reference to the first component of the specified type on the object. For example, getting a reference to the Sprite Renderer component:
+```csharp
+GameObject myObject = new GameObject();
+myObject.AddComponent<SpriteRenderer>();
+SpriteRenderer spriteRenderer = myObject.GetComponent<SpriteRenderer>();
+```
 
 ## Removing components
 ```csharp
 public void RemoveComponent<T>(T c)
+```
+
+This function removes the provided component. It gives a debug warning if the component isn't attached to the GameObject exist.
+```csharp
+GameObject myObject = new GameObject();
+SpriteRenderer sr = myObject.AddComponent<SpriteRenderer>();
+myObject.RemoveComponent<SpriteRenderer>(sr);
 ```
 
