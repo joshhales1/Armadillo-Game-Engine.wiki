@@ -4,6 +4,15 @@ The GameObject is the core component in the game. It contains components which m
 
 The GameObject class contains 4 methods regarding components.
 
+## Display name
+Every GameObject has a display name. To set it use:
+```csharp
+GameObject myObject = new GameObject();
+myObject.DisplayName = "Hello world";
+```
+
+When debugging this can be very helpful.
+
 ## Adding components
 ```csharp
 public T AddComponent<T>()
@@ -57,5 +66,17 @@ This function removes the provided component. It gives a debug warning if the co
 GameObject myObject = new GameObject();
 SpriteRenderer sr = myObject.AddComponent<SpriteRenderer>();
 myObject.RemoveComponent<SpriteRenderer>(sr);
+```
+
+## Destroying the GameObject
+```csharp 
+public void Dispose()
+```
+This function removes the GameObject from the game and destroys it. It is removed at the end of the loop for this frame.
+
+```csharp
+GameObject myObject = new GameObject();
+myObject.Dispose();
+//Attempting to access the object the frame after it has been destroyed will result in errors.
 ```
 
